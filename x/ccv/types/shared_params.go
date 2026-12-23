@@ -131,6 +131,9 @@ func ValidateStringFractionNonZero(i interface{}) error {
 }
 
 func ValidateFraction(dec math.LegacyDec) error {
+	if dec.IsNil() {
+		return errors.New("param cannot be nil")
+	}
 	if dec.IsNegative() {
 		return fmt.Errorf("param cannot be negative, got %s", dec)
 	}
